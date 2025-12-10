@@ -1,4 +1,5 @@
-flask
-gunicorn
+Flask
 google-generativeai
-requests
+python-dotenv
+gunicorn
+aiohttp
