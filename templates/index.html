@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle of the Void</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="summoning-circle"></div>
+            <div class="loader-text">ENERJİ BAĞLANTISI KURULUYOR</div>
+            <div class="loader-bar"><div class="bar-fill"></div></div>
+        </div>
+    </div>
+
+    <div class="bg-layer nebula"></div>
+    <div class="bg-layer stars"></div>
+    <div class="bg-layer dust"></div>
+    <div class="vignette"></div>
+
+    <audio id="bgMusic" src="{{ url_for('static', filename='sounds/ambient.mp3') }}" loop></audio>
+    <audio id="sfxShuffle" src="{{ url_for('static', filename='sounds/shuffle.mp3') }}"></audio>
+    <audio id="sfxPick" src="{{ url_for('static', filename='sounds/pick.mp3') }}"></audio>
+    <audio id="sfxReveal" src="{{ url_for('static', filename='sounds/reveal.mp3') }}"></audio>
+
+    <main class="main-stage">
+        
+        <header>
+            <div class="logo-container">
+                <svg class="moon-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9,2C5.13,2,2,5.13,2,9c0,5.25,5.77,11,9.75,12.86C11.5,21.74,12,21.5,12,21.5s0.5,0.24,0.25,0.36C16.23,20,22,14.25,22,9c0-3.87-3.13-7-7-7c-0.5,0-1,0.05-1.5,0.15C13,2.05,12.5,2,12,2S11,2.05,10.5,2.15C10,2.05,9.5,2,9,2z M12,4c0.2,0,0.4,0.01,0.6,0.03C12.4,4.01,12.2,4,12,4z"/></svg>
+                
+                <h1>ETHEREAL ORACLE</h1>
+                
+                <svg class="moon-svg flip-x" viewBox="0 0 24 24"><path fill="currentColor" d="M9,2C5.13,2,2,5.13,2,9c0,5.25,5.77,11,9.75,12.86C11.5,21.74,12,21.5,12,21.5s0.5,0.24,0.25,0.36C16.23,20,22,14.25,22,9c0-3.87-3.13-7-7-7c-0.5,0-1,0.05-1.5,0.15C13,2.05,12.5,2,12,2S11,2.05,10.5,2.15C10,2.05,9.5,2,9,2z M12,4c0.2,0,0.4,0.01,0.6,0.03C12.4,4.01,12.2,4,12,4z"/></svg>
+            </div>
+            <button id="musicToggle" onclick="toggleMusic()">
+                <i class="fas fa-volume-mute"></i>
+            </button>
+        </header>
+
+        <section id="introSection" class="active-section">
+            <div class="mystic-orb-container">
+                <div class="mystic-orb"></div>
+                <div class="orb-ring"></div>
+            </div>
+            
+            <h2 class="fade-in-up">Kaderini Sorgula</h2>
+            
+            <div class="input-wrapper fade-in-up delay-1">
+                <input type="text" id="userQuestion" placeholder="Sorunu evrene fısılda..." autocomplete="off">
+                <div class="input-border"></div>
+            </div>
+            
+            <button class="primary-btn fade-in-up delay-2" onclick="startRitual()">
+                RİTÜELİ BAŞLAT
+            </button>
+        </section>
+
+        <section id="tableSection" class="hidden">
+            <div class="instruction-banner">
+                <span id="instructionText">Kartlar karışıyor...</span>
+                <div class="progress-dots">
+                    <span class="dot" id="dot1"></span>
+                    <span class="dot" id="dot2"></span>
+                    <span class="dot" id="dot3"></span>
+                </div>
+            </div>
+            <div class="cards-grid" id="tarotGrid"></div>
+        </section>
+
+        <section id="resultSection" class="hidden">
+            <div class="prophecy-scroll">
+                <div class="scroll-icon-top">
+                    <svg width="30" height="30" viewBox="0 0 24 24"><path fill="#ffd700" d="M12,2L14.5,9L22,9L16,14L18.5,21L12,17L5.5,21L8,14L2,9L9.5,9L12,2Z"/></svg>
+                </div>
+                
+                <h2 class="result-title">Yıldızların Cevabı</h2>
+                
+                <div class="cards-reveal-display" id="revealedCardsContainer"></div>
+
+                <div id="aiResponse" class="typewriter-text"></div>
+                
+                <div class="actions">
+                    <button class="share-btn" onclick="shareWhatsapp()">
+                        <i class="fab fa-whatsapp"></i> Paylaş
+                    </button>
+                    <button class="restart-btn" onclick="location.reload()">
+                        <i class="fas fa-redo"></i> Yeni Soru
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
